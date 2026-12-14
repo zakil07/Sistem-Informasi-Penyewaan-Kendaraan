@@ -1,0 +1,139 @@
+
+
+classDiagram
+direction LR
+
+    class Kendaraan {
+        <<abstract>>
+        -String nomorPlat
+        -String merek
+        -double tarifHarian
+        -boolean tersedia
+        +hitungTarif(hari: int) double
+        +getNomorPlat() String
+        +getTarifHarian() double
+        +cekTersedia() boolean
+        +ubahStatus(tersedia: boolean) void
+    }
+
+    class Mobil {
+        -int jumlahKursi
+        +getJumlahKursi() int
+        +hitungTarif(hari: int) double
+    }
+
+    class Motor {
+        -int kapasitasMesin
+        +getKapasitasMesin() int
+        +hitungTarif(hari: int) double
+    }
+
+    class DapatDisewakan {
+        <<interface>>
+        +cekTersedia() boolean
+        +ubahStatus(tersedia: boolean) void
+    }
+
+    class Pelanggan {
+        -String idPelanggan
+        -String nama
+        -String nomorTelepon
+        +getIdPelanggan() String
+        +getNama() String
+        +getNomorTelepon() String
+    }
+
+    class Penyewaan {
+        -String idPenyewaan
+        -Pelanggan pelanggan
+        -Kendaraan kendaraan
+        -LocalDate tanggalSewa
+        -LocalDate tanggalRencanaKembali
+        -int lamaSewa
+        -double totalBiaya
+        -Pembayaran pembayaran
+        -boolean aktif
+        +hitungTotal() double
+        +setPembayaran(pembayaran: Pembayaran) void
+        +selesaikan() void
+        +isAktif() boolean
+    }
+
+    class Pembayaran {
+        -String idPembayaran
+        -double jumlah
+        -MetodePembayaran metodePembayaran
+        -boolean lunas
+        +proses() boolean
+        +getIdPembayaran() String
+        +getJumlah() double
+        +isLunas() boolean
+    }
+
+    class Pengembalian {
+        -String idPengembalian
+        -Penyewaan penyewaan
+        -LocalDate tanggalKembali
+        -long hariTerlambat
+        -double denda
+        +hitungDenda() double
+        +getHariTerlambat() long
+        +getDenda() double
+    }
+
+    class MetodePembayaran {
+        <<interface>>
+        +prosesPembayaran(jumlah: double) boolean
+    }
+
+    class PembayaranTunai {
+        +prosesPembayaran(jumlah: double) boolean
+    }
+
+    class PembayaranTransfer {
+        +prosesPembayaran(jumlah: double) boolean
+    }
+
+    class LayananRental {
+        -List~Kendaraan~ daftarKendaraan
+        -List~Pelanggan~ daftarPelanggan
+        -List~Penyewaan~ daftarPenyewaan
+        -List~Pengembalian~ daftarPengembalian
+        +tambahKendaraan(kendaraan: Kendaraan) void
+        +tambahPelanggan(pelanggan: Pelanggan) void
+        +cariKendaraan(nomorPlat: String) Kendaraan
+        +cariPelanggan(idPelanggan: String) Pelanggan
+        +buatPenyewaan(idPelanggan: String, nomorPlat: String, lamaSewa: int, tanggalSewa: LocalDate) Penyewaan
+        +prosesPembayaran(idPenyewaan: String, metode: MetodePembayaran) Pembayaran
+        +prosesPengembalian(idPenyewaan: String, tanggalKembali: LocalDate) Pengembalian
+    }
+
+    class Main {
+        -Scanner INPUT
+        -LayananRental LAYANAN
+        +main(args: String[]) void
+    }
+
+    Kendaraan <|-- Mobil
+    Kendaraan <|-- Motor
+    DapatDisewakan <|.. Kendaraan
+
+    MetodePembayaran <|.. PembayaranTunai
+    MetodePembayaran <|.. PembayaranTransfer
+
+    Pelanggan "1" --> "0..*" Penyewaan : melakukan
+    Kendaraan "1" --> "0..*" Penyewaan : disewa dalam
+    Penyewaan "1" --> "0..1" Pembayaran : memiliki
+    Penyewaan "1" --> "0..1" Pengembalian : memiliki
+
+    Pembayaran --> "1" MetodePembayaran : menggunakan
+
+    LayananRental "1" o-- "0..*" Kendaraan : menyimpan
+    LayananRental "1" o-- "0..*" Pelanggan : menyimpan
+    LayananRental "1" o-- "0..*" Penyewaan : menyimpan
+    LayananRental "1" o-- "0..*" Pengembalian : menyimpan
+
+    Main ..> LayananRental : menjalankan
+    Main ..> PembayaranTunai : memilih
+    Main ..> PembayaranTransfer : memilih
+
