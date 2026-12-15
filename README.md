@@ -4,7 +4,7 @@
 Proyek ini merupakan aplikasi console sederhana berbasis Java untuk mengelola data kendaraan dan pelanggan, penyewaan, pembayaran, serta pengembalian kendaraan. Sistem juga menghitung denda apabila kendaraan dikembalikan terlambat.
 
 ## Link Youtube Penjelasan Proyek 
-Link: 
+Link: https://youtu.be/GGlmWAGbCO8?is=3AmAGfFeiXDT3IMy
 
 ## Fitur
 - Menampilkan kendaraan dan pelanggan
